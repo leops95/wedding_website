@@ -65,6 +65,9 @@ h6 {
   #post h6 {
     text-align: left;
   }
+  footer .container p {
+    font-size: 0.65rem; // copyright encore plus petit sur mobile (spécificité plus haute que le footer p de base)
+  }
 }
 
 h1 {
@@ -147,6 +150,13 @@ a {
   }
 }
 
+/* Underline external links on hover (internal nav links unaffected) */
+a[target="_blank"]:hover,
+a[target="_blank"]:focus {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .nav-item {
   text-align: left;
   -webkit-transition: background 0.3s ease-in-out;
@@ -206,8 +216,15 @@ a {
       outline: none;
     }
   }
-  a {
+  a,
+  .dropdown-toggle {
     color: var(--font-color);
+  }
+  a:hover,
+  a:focus,
+  .dropdown-toggle:hover,
+  .dropdown-toggle:focus {
+    color: var(--font-color-dark);
   }
   .nav {
     text-align: left;
@@ -527,15 +544,16 @@ ul.social-buttons li a {
 }
 
 footer {
-  padding: 3.11rem 0 1.5rem; // marge du bas réduite
+  padding: 3.11rem 0 0.75rem; // marge du bas réduite
   text-align: center;
   .container {
-    margin: 1.5rem auto 0.75rem;
-    padding: 1rem 1.25rem;
+    margin: 1.5rem auto 0.25rem;
+    padding: 1rem 1.25rem 0.5rem;
   }
   p {
-    margin: 0.75rem auto;
-    padding: 0.4rem 1.25rem;
+    margin: 0.25rem auto;
+    padding: 0.2rem 1.25rem;
+    font-size: 0.85rem;
     text-align: center;
   }
 }

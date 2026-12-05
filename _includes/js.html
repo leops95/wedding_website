@@ -188,3 +188,36 @@ To use this Jekyll theme, visit: https://github.com/le4ker/personal-jekyll-theme
 <!-- Share buttons End -->
 
 {% endif %}
+
+<!-- Root-relative links fix for GitHub Pages project sites -->
+
+<!--
+  When this page is served under the baseurl (GitHub Pages project site at
+  leops95.github.io{{ site.baseurl }}, or local `jekyll serve` at
+  localhost:4000{{ site.baseurl }}), root-relative hrefs like
+  "/uploads/tourisme_fr.pdf" would resolve to the host root, which 404s.
+  Prefix them with the baseurl at runtime so the markup keeps clean
+  root-relative links. On a custom domain served at the root, or a static
+  server hosting _site/ directly, the path is not under the baseurl and the
+  links are left untouched and resolve correctly.
+-->
+<script>
+  (function () {
+    var base = {{ site.baseurl | jsonify }};
+    if (!base) return;
+    var path = location.pathname;
+    if (path !== base && path.indexOf(base + "/") !== 0) return;
+    function fixRootRelativeLinks() {
+      document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+        var href = a.getAttribute("href");
+        if (href === base || href.indexOf(base + "/") === 0) return;
+        a.setAttribute("href", base + href);
+      });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fixRootRelativeLinks);
+    } else {
+      fixRootRelativeLinks();
+    }
+  })();
+</script>
