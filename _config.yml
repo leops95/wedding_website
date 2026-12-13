@@ -1,8 +1,8 @@
 # Site settings
 
 # NB! Set your site's url, otherwise nothing will work
-url: "https://leops95.github.io/wedding_website"
-baseurl: "/wedding_website"
+url: "https://filipa-leo-casamento.com"
+baseurl: ""
 
 # Google tracking id
 #google-tracking-id: "UA-XXXXXXXX-X"
