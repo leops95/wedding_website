@@ -467,6 +467,15 @@ ul.social-buttons li a {
     margin: 0;   /* or margin: 0 auto; if you still want it centered */
 }
 
+.logo-img {
+    width: 480px;
+    max-width: 90%;
+    height: auto;
+    border: none;
+    display: block;
+    margin: 0 auto;
+}
+
 .img-me-container {
   position: relative;
   display: block;
@@ -544,10 +553,10 @@ ul.social-buttons li a {
 }
 
 footer {
-  padding: 3.11rem 0 0.75rem; // marge du bas réduite
+  padding: 1.5rem 0 0.75rem; // marge du bas réduite
   text-align: center;
   .container {
-    margin: 1.5rem auto 0.25rem;
+    margin: 0.5rem auto 0.25rem;
     padding: 1rem 1.25rem 0.5rem;
   }
   p {
